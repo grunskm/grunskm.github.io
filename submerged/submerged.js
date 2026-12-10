@@ -82,7 +82,7 @@ function draw(){
 class View{
 	
 	constructor(){
-		this.cart = structuredClone(cart_data);
+		this.cart;
 		this.thresh = 0;
 		this.threshCart = [];
 	}
@@ -112,7 +112,7 @@ class View{
 			for(let p=0; p<this.cart[l].length-1; p++){
 				let pxx;
 				let pyy;
-				let d = floor(dist(this.cart[l][p].x,this.cart[l][p].y,this.cart[l][p].z,this.cart[l][p+1].x,this.cart[l][p+1].y,this.cart[l][p+1].z)*10)+1;
+				let d = floor(dist(this.cart[l][p].x,this.cart[l][p].y,this.cart[l][p].z,this.cart[l][p+1].x,this.cart[l][p+1].y,this.cart[l][p+1].z)*10)+4;
 			//	print(d);
 				for(let i=0;i<=1;i+=(1/d)){
 					let x = lerp(this.cart[l][p].x,this.cart[l][p+1].x,i);
