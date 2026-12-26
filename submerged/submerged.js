@@ -144,7 +144,6 @@ function lerp(A,B,T){
 	return A+(B-A)*T
 }
 
-
 function resize(){
 	if(width<height*1.4){ // mobile
 		resizeCanvas(windowWidth,windowHeight);
@@ -162,9 +161,17 @@ window.onresize = ()=>{
 }
 
 function infoPage(){
+	let s = 6;
 	push();
-	text("click screen to begin",width/2,height/2);
+		noStroke();
+		fill(200);
+		textSize(20);
+		textFont('courier');
+		text("matthis grunsky",width/2-(15*s),height/2-(50));
+		text("submerged",width/2-(9*s),height/2);
+		text("click anywhere",width/2-(14*s),height/2+(50));
 	pop();
+	line(width/2,0,width/2,height);
 
 }
 
