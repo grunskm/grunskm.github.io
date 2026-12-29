@@ -7,15 +7,15 @@ let size = 100;
 let view;
 let currentMX;
 let currentMY;
-let ang_x = 1;
-let ang_y = 2;
+let ang_x = 0.8;
+let ang_y = 0.5;
 let cart_data;
 let cart;
 let thresh = 0.5
-let ypos = 1;
+let ypos = 0;
 
 let sinkOrigin = 0;
-
+let drop = false;
 let locus = {x:0,y:0}
 
 
@@ -27,6 +27,7 @@ function setup(){
 	createCanvas(windowWidth,windowHeight);
 	resize();
 	cart = new View();
+	cart.rotate(ang_y,ang_x);
 	strokeCap(ROUND);
 	strokeWeight(2);
 	stroke(255,200,200);
@@ -44,7 +45,8 @@ function mousePressed(){
 		intro = false;
 	}else{
 		sinkOrigin = mouseY;
-		print(sinkOrigin);
+		//print(sinkOrigin);
+		drop = true;
 	}
 }
 
@@ -61,7 +63,7 @@ function draw(){
 	else{
 	
 		background(10,20,20);
-		if(mouseIsPressed){
+		if(mouseIsPressed && drop == true){
 			sinkOrigin = lerp(sinkOrigin,mouseY,0.1)
 			sink = (sinkOrigin-mouseY)*0.02;
 			ypos = constrain(lerp(ypos,ypos+sink,0.1),-1.5,1.5);
@@ -112,12 +114,13 @@ class View{
 			for(let p=0; p<this.cart[l].length-1; p++){
 				let pxx;
 				let pyy;
-				let d = floor(dist(this.cart[l][p].x,this.cart[l][p].y,this.cart[l][p].z,this.cart[l][p+1].x,this.cart[l][p+1].y,this.cart[l][p+1].z)*10)+4;
-			//	print(d);
-				for(let i=0;i<=1;i+=(1/d)){
-					let x = lerp(this.cart[l][p].x,this.cart[l][p+1].x,i);
-					let y = lerp(this.cart[l][p].y,this.cart[l][p+1].y,i);
-					let z = lerp(this.cart[l][p].z,this.cart[l][p+1].z,i);
+ 				let d = dist(this.cart[l][p].x,this.cart[l][p].y,this.cart[l][p].z,this.cart[l][p+1].x,this.cart[l][p+1].y,this.cart[l][p+1].z);
+				
+				let i = 0;
+				while(i<=d){
+					let x = lerp(this.cart[l][p].x,this.cart[l][p+1].x,i/d);
+					let y = lerp(this.cart[l][p].y,this.cart[l][p+1].y,i/d);
+					let z = lerp(this.cart[l][p].z,this.cart[l][p+1].z,i/d);
 				
 					if(y > thresh+YOFF){
 						stroke(255,200,200,0);
@@ -133,7 +136,24 @@ class View{
 					
 					pxx = xx;
 					pyy = yy;
+					
+					i += 0.1;
 				}
+				let x = lerp(this.cart[l][p].x,this.cart[l][p+1].x,1);
+				let y = lerp(this.cart[l][p].y,this.cart[l][p+1].y,1);
+				let z = lerp(this.cart[l][p].z,this.cart[l][p+1].z,1);
+			
+				if(y > thresh+YOFF){
+					stroke(255,200,200,0);
+				}else{
+					stroke(255,200,200,255);
+				}
+				let s = 1/(1+(size*(z)*scale));
+				let xx = (size*x+SEP)*s+XPOS;
+				let yy = (size*y-(YOFF*size))*s+YPOS;
+				//point(xx,yy);
+
+				line(xx,yy,pxx,pyy);
 			}
 		}
 	}
@@ -171,7 +191,7 @@ function infoPage(){
 		text("submerged",width/2-(9*s),height/2);
 		text("click anywhere",width/2-(14*s),height/2+(50));
 	pop();
-	line(width/2,0,width/2,height);
+//	line(width/2,0,width/2,height);
 
 }
 
