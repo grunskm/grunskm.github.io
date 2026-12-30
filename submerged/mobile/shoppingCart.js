@@ -2,7 +2,7 @@
 let intro = true;
 
 let scale = 0.0025;
-let size = 100;
+let size = 150;
 
 let view;
 let currentMX;
@@ -35,7 +35,7 @@ function setup(){
 // 	noCursor();
 }
 
-function mousePressed(){
+function touchStarted(){
 	if(intro == true){
 		locus.x = mouseX;
 		locus.y = mouseY;
@@ -44,36 +44,36 @@ function mousePressed(){
 		cart.rotate(ang_y,ang_x);
 		intro = false;
 	}else{
-		sinkOrigin = mouseY;
-		//print(sinkOrigin);
-		drop = true;
+ 		locus.x = mouseX;
+ 		locus.y = mouseY;
 	}
+	return false; 
 }
 
-function mouseReleased(){
+function touchEnded(){
 
-		locus.x = mouseX;
-		locus.y = mouseY;
+// 		locus.x = mouseX;
+// 		locus.y = mouseY;
+		return false; 
+}
 
+function touchMoved(){
+	return false; 
 }
 
 function draw(){
+	
 	if(intro == true)
 		infoPage();
 	else{
 	
 		background(10,20,20);
-		if(mouseIsPressed && drop == true){
-			sinkOrigin = lerp(sinkOrigin,mouseY,0.1)
-			sink = (sinkOrigin-mouseY)*0.02;
-			ypos = constrain(lerp(ypos,ypos+sink,0.1),-1.5,1.5);
-		}else{
-			locus.x = lerp(locus.x,mouseX,0.1);
-			locus.y = lerp(locus.y,mouseY,0.1);
-			ang_y = (mouseX-locus.x)*0.00125;
-			ang_x = (mouseY-locus.y)*0.00125;
-		}
 
+		locus.x = lerp(locus.x,mouseX,0.1);
+		locus.y = lerp(locus.y,mouseY,0.1);
+		ang_y = (mouseX-locus.x)*0.00125;
+		ang_x = (mouseY-locus.y)*0.00125;
+		
 		cart.rotate(ang_y,ang_x);
 		cart.show(width*0.5,height*0.5, 0,ypos);
 	}
@@ -121,7 +121,9 @@ class View{
 					let y = lerp(this.cart[l][p].y,this.cart[l][p+1].y,i/d);
 					let z = lerp(this.cart[l][p].z,this.cart[l][p+1].z,i/d);
 				
-					if(y > thresh+YOFF){
+					let wave = sin(frameCount*0.03)*0.125;
+
+					if(y > thresh+YOFF+wave){
 						stroke(255,200,200,0);
 					}else{
 						stroke(255,200,200,255);
